@@ -18,7 +18,7 @@ export interface Participant {
   name: string
   score: number
   joinedAt: number
-  answers: Record<string, { optionIndex: number; timestamp: number; correct: boolean; points: number }>
+  answers: Record<string, { optionIndex: number; timestamp: number; correct: boolean; points: number; timeTakenMs: number }>
 }
 
 export type GamePhase = 'idle' | 'lobby' | 'question' | 'leaderboard' | 'finished'
@@ -286,11 +286,11 @@ export function submitAnswer(
   const timeTaken = timestamp - gameState.questionStartTime
   const correct = optionIndex === q.correctIndex
 
-  // Score: max 1000 points, decreasing with time. 0 if wrong.
+  // Score: max 10 points, decreasing with time. 0 if wrong.
   let points = 0
   if (correct) {
     const timeRatio = Math.max(0, 1 - timeTaken / gameState.questionDuration)
-    points = Math.round(500 + 500 * timeRatio) // 500-1000 points based on speed
+    points = Math.round(5 + 5 * timeRatio) // 5-10 points based on speed
   }
 
   participant.answers[questionId] = {
@@ -298,6 +298,7 @@ export function submitAnswer(
     timestamp,
     correct,
     points,
+    timeTakenMs: timeTaken,
   }
   participant.score += points
 

@@ -21,7 +21,7 @@ interface LeaderboardEntry {
   id: string
   name: string
   score: number
-  lastAnswer?: { correct: boolean; points: number }
+  lastAnswer?: { correct: boolean; points: number; timeTakenMs: number }
 }
 
 export default function HostPage() {
@@ -649,13 +649,13 @@ export default function HostPage() {
                   {entry.name}
                 </span>
                 <div className="text-right">
-                  <span className="font-bold font-mono text-xl">{entry.score}</span>
+                  <span className="font-bold font-mono text-xl">{entry.score} pts</span>
                   {entry.lastAnswer && phase === 'leaderboard' && (
-                    <div className="text-xs mt-0.5">
+                    <div className="text-xs mt-0.5 whitespace-nowrap">
                       {entry.lastAnswer.correct ? (
-                        <span className="text-green-400">+{entry.lastAnswer.points}</span>
+                        <span className="text-green-400">+{entry.lastAnswer.points} pts in {(entry.lastAnswer.timeTakenMs / 1000).toFixed(1)}s</span>
                       ) : (
-                        <span className="text-red-400/60">+0</span>
+                        <span className="text-red-400/60">+0 pts in {(entry.lastAnswer.timeTakenMs / 1000).toFixed(1)}s</span>
                       )}
                     </div>
                   )}
